@@ -6,7 +6,8 @@
 //   build times             flutterpilot-pro lib/models/export/export_target.dart
 //   AI cost per screen      flutterpilot-pro lib/ui/credits/credits_usage_dialog.dart
 //   free source export      flutterpilot-pro lib/ui/export/project_source_code_export_widget.dart
-//   not yet available       DeploymentTarget.androidPlay / ExportTarget.ios (not dispatchable)
+//   Google Play bundles     flutterpilot-pro lib/ui/export/play_publishing_entry.dart
+//   iOS builds              ExportTarget.ios (not dispatchable)
 // See docs/website-growth/PLATFORM_CAPABILITY_AUDIT.md (B1–B5, S5).
 
 export const PRICING_AS_OF = "October 27, 2026";
@@ -51,7 +52,7 @@ export const costAndDelivery = {
       key: "notYet",
       title: "Not built in yet",
       description:
-        "One-click Google Play and App Store publishing, and iOS builds. For store releases, build the exported Flutter project with your own Flutter tools.",
+        "Eligible projects can prepare a signed Android App Bundle in Studio for manual upload to Google Play Console. If the option isn't available, build it from the exported Flutter source. iOS builds and one-click store publishing aren't available.",
     },
   ],
   note: `Credit costs as of ${PRICING_AS_OF}. The Studio shows current prices before you buy; app-store purchases use your store's price.`,
