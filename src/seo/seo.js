@@ -2,6 +2,7 @@
 // head tags (RouteSeo), the prerendered HTML written at build time, the
 // sitemap, and the SEO regression tests in scripts/seo/.
 import registry from "./routes.json";
+import { APP_STORE_URL, PLAY_STORE_URL, STORE_APP_NAME } from "../utils/studioLinks";
 
 export const SITE_URL = registry.siteUrl;
 export const ROBOTS_INDEX =
@@ -48,6 +49,28 @@ const webPageTypes = {
   contact: "ContactPage",
 };
 
+const DOWNLOAD_PATH = "/download/";
+
+const freeOffer = { "@type": "Offer", price: "0", priceCurrency: "USD" };
+
+// The phone apps as listed in the stores, so search engines can tie the store
+// name "AI App Builder – FlutterPilot" to this site and its publisher.
+function storeApps() {
+  const shared = {
+    "@type": "MobileApplication",
+    name: STORE_APP_NAME,
+    alternateName: "FlutterPilot Studio",
+    applicationCategory: "DeveloperApplication",
+    applicationSubCategory: "Flutter app builder",
+    offers: freeOffer,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+  return [
+    { ...shared, "@id": `${absoluteUrl(DOWNLOAD_PATH)}#android-app`, operatingSystem: "Android", installUrl: PLAY_STORE_URL, sameAs: PLAY_STORE_URL },
+    { ...shared, "@id": `${absoluteUrl(DOWNLOAD_PATH)}#ios-app`, operatingSystem: "iOS, iPadOS", installUrl: APP_STORE_URL, sameAs: APP_STORE_URL },
+  ];
+}
+
 // Home › [parent] › page. Documentation articles name /docs/ as their parent.
 function breadcrumbs(route, canonical) {
   const parent = route.parent && getRoute(route.parent);
@@ -75,6 +98,7 @@ export function buildStructuredData(route) {
         {
           "@type": "SoftwareApplication",
           name: registry.siteName,
+          alternateName: STORE_APP_NAME,
           applicationCategory: "DeveloperApplication",
           applicationSubCategory: "Flutter app builder",
           operatingSystem: "Web, Android, iOS, macOS, Windows",
@@ -91,6 +115,7 @@ export function buildStructuredData(route) {
               "No subscription. The editor and Flutter source export don't use credits; AI generation and cloud builds use pay-as-you-go credits.",
           },
           screenshot: absoluteUrl(registry.defaultImage.url),
+          downloadUrl: absoluteUrl(DOWNLOAD_PATH),
           author: { "@id": `${SITE_URL}/#organization` },
         },
       ],
@@ -113,6 +138,7 @@ export function buildStructuredData(route) {
     },
   ];
   if (route.breadcrumb) graph.push(breadcrumbs(route, canonical));
+  if (route.schema === "download") graph.push(...storeApps());
 
   return { "@context": "https://schema.org", "@graph": graph };
 }

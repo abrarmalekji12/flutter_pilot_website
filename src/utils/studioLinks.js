@@ -3,6 +3,9 @@
 // visits to the website page (utm_campaign) and placement (utm_content).
 
 export const STUDIO_ORIGIN = "https://studio.flutterpilot.com";
+// The Studio's listing name on Google Play and the App Store. People search
+// for it by this name, so the site uses it wherever it names the phone apps.
+export const STORE_APP_NAME = "AI App Builder – FlutterPilot";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.builder.flutterpilot";
 export const APP_STORE_URL = "https://apps.apple.com/in/app/ai-app-builder-flutterpilot/id6759552936";
 export const MAC_DOWNLOAD_URL =

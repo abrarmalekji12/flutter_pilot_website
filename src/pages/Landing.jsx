@@ -168,12 +168,10 @@ export default function Landing() {
   const common = commonStyles();
   const location = useLocation();
 
-  // When redirected here from /download (or with a #download hash), scroll to
-  // the download/product showcase section once the page has rendered.
+  // Older links point at the homepage download section (/#download); scroll to
+  // it once the page has rendered. The downloads themselves live at /download/.
   useEffect(() => {
-    const wantsDownload =
-      location.state?.scrollTo === "download" || location.hash === "#download";
-    if (!wantsDownload) return;
+    if (location.hash !== "#download") return;
 
     const scrollToDownload = () => {
       const el = document.getElementById("download");

@@ -106,6 +106,18 @@
       "lastmod": "2026-10-19"
     },
     {
+      "path": "/download/",
+      "render": "react",
+      "indexable": true,
+      "title": "AI App Builder – FlutterPilot: Download for Android, iOS & Desktop",
+      "description": "Get AI App Builder – FlutterPilot on Google Play and the App Store, or download it for macOS and Windows. Build Flutter apps with AI on your phone, desktop, or in the browser.",
+      "h1": "AI App Builder – FlutterPilot for Android, iOS, and desktop",
+      "breadcrumb": "Download",
+      "intent": "Finding and installing the FlutterPilot apps (store name: AI App Builder – FlutterPilot)",
+      "schema": "download",
+      "lastmod": "2027-01-01"
+    },
+    {
       "path": "/docs/",
       "render": "react",
       "indexable": true,
