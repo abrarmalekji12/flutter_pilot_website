@@ -74,6 +74,9 @@ const Footer = () => {
             <Link className={footerClasses.footerLink} href={studioUrl({ campaign, content: "footer" })} underline="none" target="_blank" rel="noopener noreferrer">
               Web App
             </Link>
+            <Link component={RouterLink} className={footerClasses.footerLink} to="/download/" underline="none">
+              Download the apps
+            </Link>
             <Link className={footerClasses.footerLink} href={SCREENSHOT_STUDIO_URL} underline="none" target="_blank" rel="noopener noreferrer">
               Screenshot Studio
             </Link>

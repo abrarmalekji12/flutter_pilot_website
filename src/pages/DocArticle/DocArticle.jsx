@@ -12,8 +12,9 @@ import useStudioCampaign from "../../utils/useStudioCampaign";
 import NotFound from "../NotFound/NotFound";
 
 // Same visual language as the product guides (ProductGuidePage), sized for a
-// reading page: a compact hero, then one column of sections.
-const useStyles = makeStyles((theme) => ({
+// reading page: a compact hero, then one column of sections. The download page
+// reuses these styles and Block.
+export const useArticleStyles = makeStyles((theme) => ({
   page: {
     width: "min(1120px, 92%)",
     margin: "0 auto",
@@ -127,16 +128,16 @@ const useStyles = makeStyles((theme) => ({
   ctaText: { margin: theme.spacing(1, 0, 0), color: "#dbeafe", lineHeight: 1.65 },
 }));
 
-const formatDate = (isoDate) =>
+export const formatDate = (isoDate) =>
   new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 // Hash links within the site stay plain anchors; other site paths use the router.
-function SiteLink({ to, className, children }) {
+export function SiteLink({ to, className, children }) {
   if (to.includes("#")) return <a className={className} href={to}>{children}</a>;
   return <RouterLink className={className} to={to}>{children}</RouterLink>;
 }
 
-function Block({ block, classes }) {
+export function Block({ block, classes }) {
   if (block.p) return <p className={classes.text}>{block.p}</p>;
   if (block.list) return <ul className={classes.list}>{block.list.map((item) => <li key={item}>{item}</li>)}</ul>;
   if (block.steps) {
@@ -152,7 +153,7 @@ function Block({ block, classes }) {
 }
 
 export default function DocArticle() {
-  const classes = useStyles();
+  const classes = useArticleStyles();
   const { pathname } = useLocation();
   const campaign = useStudioCampaign();
   const path = normalizePath(pathname);

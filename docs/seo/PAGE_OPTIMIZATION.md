@@ -110,3 +110,22 @@ Added to the sitemap (it was indexable but missing). Added links to templates, t
 ## About, contact, privacy
 
 Metadata unchanged. They now ship prerendered HTML: 157, 8 (the contact page is a form) and 1,189 words.
+
+## `/download/` (added 2027-01-01)
+
+| | Before | After |
+|---|---|---|
+| Intent | — | Finding and installing the apps, searched for by their store name **AI App Builder – FlutterPilot** |
+| URL behavior | 301 to `/#download` | 200, indexable, in the sitemap. `/download` (no slash) gets Cloudflare's single 308 to `/download/`. |
+| Title | — | AI App Builder – FlutterPilot: Download for Android, iOS & Desktop |
+| H1 | — | AI App Builder – FlutterPilot for Android, iOS, and desktop |
+| Words in initial HTML | 0 (redirect) | 804 |
+
+Why: the Google Play and App Store listings are named "AI App Builder – FlutterPilot", but before this page only the Terms of Service used that name. Searches for the store name returned the App Store listing, APKPure mirrors and an app-stats site, and no flutterpilot.com page.
+
+What changed:
+
+- The page explains that the store name and FlutterPilot are the same product. It lists every platform with real links (Google Play with a UTM `referrer`, App Store, macOS and Windows installers, web Studio) and says what the phone apps can and can't do (the source ZIP downloads on web and desktop). Costs and limits are rendered from `src/content/pricing.js`, and it ends with five FAQs.
+- JSON-LD: two `MobileApplication` nodes (Android and iOS) named with the store name, with `installUrl` and `sameAs` pointing at the store listings and `publisher` pointing at the Organization. The homepage `SoftwareApplication` gains `alternateName: "AI App Builder – FlutterPilot"` and `downloadUrl: /download/`. There is no `aggregateRating`: store ratings aren't shown on the page, so the nodes aren't eligible for rich results. They identify the entity.
+- Homepage download section: one sentence naming the store app, with a link to `/download/`. The homepage title, description and H1 are unchanged. Footer: "Download the apps".
+- The store name lives in `STORE_APP_NAME` (`src/utils/studioLinks.js`). If the store listing is ever renamed, change it there and in the registry title, description and H1.

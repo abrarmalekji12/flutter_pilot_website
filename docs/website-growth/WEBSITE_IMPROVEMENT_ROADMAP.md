@@ -121,11 +121,12 @@ Specified fully in [FIRST_IMPLEMENTATION_MILESTONE.md](./FIRST_IMPLEMENTATION_MI
 
 ### R1.5 — Studio subdomain indexing hygiene (cross-repo: `flutterpilot-pro`)
 
+- **Owner decision (2027-01-01):** `studio.flutterpilot.com` stays indexable. It is fine for the Studio and the Play Store and App Store listings to rank above `flutterpilot.com` for brand and store-name queries such as "AI App Builder – FlutterPilot". Don't propose `noindex` for the Studio or its auth routes, or removing its sitemap. The website's goal is to appear in those results too (see `/download/`), not to displace them. The metadata-accuracy changes below (overclaiming copy, `FAQPage`, `keywords`) are still open.
 - **Aligns with** `flutterpilot-pro/docs/manage/2026-10-19-web-seo-sitemap-growth.md` (investigated, owner approval pending). Don't duplicate it; approve and implement that plan.
 - **Files (Studio repo):** `web/index.html`, `web/robots.txt`, `web/sitemap.xml`, `lib/common/web/html_lib_web.dart`, `lib/route.dart`.
 - **Changes:** remove the `FAQPage` JSON-LD and `meta keywords`; replace the overclaiming title, description and `SoftwareApplication` text ("no coding needed", "production-ready", "real-time collaboration", "best FlutterFlow alternative") with the shared factual definition, or simply "FlutterPilot Studio – sign in"; add `noindex` for `/login`, `/register`, `/reset-password` and utility routes; route-level `noindex` on `RouteNotFound`; drop auth URLs from the Studio sitemap (or remove the sitemap).
 - **Keep working:** `?prompt=` handoff on `/`, `/login`, `/register` (`lib/routing/startup_route.dart`); OAuth callbacks; `/template/<id>` deep links.
-- **Success:** brand queries show `flutterpilot.com` as the primary result; no Studio auth URLs indexed (GSC, if the property covers the subdomain).
+- **Success:** Studio's title, description and JSON-LD make only claims the product supports; `flutterpilot.com` appears in brand-query results next to the Studio and store listings.
 - **Risk:** medium. Test OAuth and deep links on a Firebase preview channel before release.
 
 ### R1.6 — Changelog cadence and structure 🔒
@@ -291,7 +292,7 @@ Free Flutter source export with pay-as-you-go credits (B1, S5); the three concre
 
 ### 3. What would most improve qualified organic discovery?
 
-**Publishing the in-app guide as public, task-level docs pages** (R2.1, then R2.2): REST APIs, code export, web publishing, APK builds, Google Sheets. These answer real "how do I" searches with workflows FlutterPilot actually supports, they don't cannibalize the existing guides, and the content already exists. Add a pricing page (R1.4) for branded and "free" intent, and fix Studio's competing metadata (R1.5) so brand signals consolidate on flutterpilot.com. For AI answer engines, first verify that Cloudflare isn't blocking retrieval crawlers (R0.3).
+**Publishing the in-app guide as public, task-level docs pages** (R2.1, then R2.2): REST APIs, code export, web publishing, APK builds, Google Sheets. These answer real "how do I" searches with workflows FlutterPilot actually supports, they don't cannibalize the existing guides, and the content already exists. Add a pricing page (R1.4) for branded and "free" intent, and make Studio's metadata accurate (R1.5; the Studio stays indexable by owner decision). For AI answer engines, first verify that Cloudflare isn't blocking retrieval crawlers (R0.3).
 
 ### 4. What would most improve confidence and conversion into active Studio users?
 

@@ -89,7 +89,7 @@ Record in a sheet. Compare **rolling 28-day windows** with the previous 28 days 
 | Unexpected soft 404 / 404 count | GSC Pages | Each example URL should have a recorded disposition. |
 | Organic clicks, impressions, CTR | GSC Performance | Whole property and per page. |
 | Branded vs non-branded | GSC Performance, query filter | Branded = query contains `flutterpilot` or `flutter pilot` (regex `flutter\s?pilot`). Track both groups separately; non-branded growth is the goal. |
-| Query groups: position, impressions, CTR | GSC Performance, query regex | *AI app building*: `flutter ai\|ai app builder`. *App builder*: `flutter app builder`. *UI builder*: `ui builder\|visual editor`. *UI generator*: `ui generator\|prompt`. *FlutterFlow*: `flutterflow`. |
+| Query groups: position, impressions, CTR | GSC Performance, query regex | *AI app building*: `flutter ai\|ai app builder`. *App builder*: `flutter app builder`. *UI builder*: `ui builder\|visual editor`. *UI generator*: `ui generator\|prompt`. *FlutterFlow*: `flutterflow`. *Store name* (since 2027-01-01, `/download/`): `ai app builder.*flutter\s?pilot\|flutter\s?pilot.*(app\|download\|apk\|ios\|android)`. |
 | CTR for priority pages and queries | GSC Performance | Interpret CTR together with position; a CTR change at a new position isn't a snippet effect. |
 | Device and country split | GSC Performance | Compare the top 5 countries and mobile vs desktop between windows. |
 | Organic visits that click through to Studio | Analytics | Not instrumented today; see "Gaps". |

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { Container, Typography, Button, Box } from "@mui/material";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
 import AndroidRoundedIcon from "@mui/icons-material/AndroidRounded";
 import PhoneIphoneRoundedIcon from "@mui/icons-material/PhoneIphoneRounded";
@@ -10,6 +11,7 @@ import { commonStyles } from "../styles/commonStyles";
 import {
   APP_STORE_URL,
   MAC_DOWNLOAD_URL,
+  STORE_APP_NAME,
   WINDOWS_DOWNLOAD_URL,
   playStoreUrl,
   studioUrl,
@@ -157,6 +159,11 @@ const ProductShowcase = () => {
                 </Button>
               ))}
             </div>
+            {/* Name the phone apps the way the stores list them: people search for them by this name. */}
+            <Typography className={classes.ctaSubtext}>
+              On phones and tablets, look for <strong>{STORE_APP_NAME}</strong> on Google Play and the App
+              Store. <Link to="/download/">All downloads</Link>
+            </Typography>
           </div>
         </div>
         <Box className={classes.centerImage}>

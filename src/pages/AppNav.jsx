@@ -18,6 +18,7 @@ const AIFlutterUIGenerator = lazyWithPreload(() => import('./AIFlutterUIGenerato
 const FlutterAppBuilder = lazyWithPreload(() => import('./FlutterAppBuilder/FlutterAppBuilder'));
 const NotFound = lazyWithPreload(() => import('./NotFound/NotFound'));
 const DocArticle = lazyWithPreload(() => import('./DocArticle/DocArticle'));
+const Download = lazyWithPreload(() => import('./Download/Download'));
 
 const pageRoutes = [
   { path: '/', Component: Landing },
@@ -30,6 +31,7 @@ const pageRoutes = [
   { path: '/contact', Component: ContactUs },
   { path: '/about-us', Component: AboutUs },
   { path: '/template', Component: Template },
+  { path: '/download', Component: Download },
   { path: '/docs', Component: Docs },
   // Documentation articles: registry routes under /docs/ (src/content/docArticles.js).
   ...routes
@@ -101,7 +103,6 @@ export default function AppNav() {
           <Route path="/terms" element={<Navigate to="/terms-of-service/" replace />} />
           <Route path="/contactUs" element={<Navigate to="/contact/" replace />} />
           <Route path="/aboutUs" element={<Navigate to="/about-us/" replace />} />
-          <Route path="/download" element={<Navigate to="/" replace state={{ scrollTo: "download" }} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

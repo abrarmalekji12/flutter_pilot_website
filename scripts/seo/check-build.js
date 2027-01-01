@@ -18,6 +18,8 @@ const MIN_MAIN_WORDS = {
   "/flutter-app-builder/": 700,
   "/flutterflow-alternative/": 700,
   "/template/": 300,
+  // Landing page for the store name "AI App Builder – FlutterPilot".
+  "/download/": 400,
   "/docs/": 400,
   "/about-us/": 250,
   // The contact form plus the other ways to get help.
