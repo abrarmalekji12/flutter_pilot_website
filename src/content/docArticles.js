@@ -307,14 +307,17 @@ const androidApk = {
       heading: "Getting to Google Play",
       blocks: [
         {
-          p: "The APK is for testing and sharing. It isn't a Google Play release: Play needs an Android App Bundle (AAB) signed with your own upload key, and FlutterPilot doesn't produce that yet. To publish on Google Play:",
+          p: "Use an APK for direct testing and sharing. For a Google Play release, prepare a signed Android App Bundle (.aab) instead.",
         },
         {
           steps: [
-            ["Export the source", "Download the Flutter project from Export & Publish in the web or desktop Studio."],
-            ["Build a signed bundle", "Use your own Flutter toolchain and signing key to build an app bundle (flutter build appbundle)."],
-            ["Upload it", "Create the app in Google Play Console and upload the bundle there."],
+            ["Open Play Publishing", "In Studio, go to Export & Publish → Export & Deploy → Android. If the Google Play publishing option is available for your project, open it."],
+            ["Prepare and download the signed bundle", "Follow the signing and build steps in Studio. Review the build price shown there before starting."],
+            ["Upload it yourself", "Open your app in Google Play Console and upload the signed .aab to the release track you want to use. FlutterPilot prepares the bundle, but does not upload it for you."],
           ],
+        },
+        {
+          p: "If the Play publishing option isn't available, export your Flutter source, then use your local Flutter toolchain and upload key to build a signed bundle (flutter build appbundle). Upload that bundle in Play Console.",
         },
         {
           note: "For iOS, the Studio's Publish to TestFlight (iOS) guide walks through building the exported project with Xcode on a Mac.",
