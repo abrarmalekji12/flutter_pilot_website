@@ -434,7 +434,197 @@ const googleSheets = {
   ],
 };
 
-const docArticles = [restApi, googleSheets, publishWebApp, androidApk];
+const mcp = {
+  path: "/docs/mcp/",
+  // Re-check: flutterpilot-pro docs/claude-mcp.md, lib/ui/settings/claude_mcp_settings_card.dart,
+  // lib/mcp/flutterpilot_mcp_relay.dart (server URL, Claude Code command, Codex config);
+  // flutterpilot-cloudflare mcp/billing.js (MCP_PRICING), wrangler.mcp.toml (MCP_HOSTED_RUNNER).
+  eyebrow: "Docs · AI assistants",
+  intro:
+    "FlutterPilot's MCP connection lets AI assistants such as Claude, ChatGPT, Claude Code, and Codex read and edit the project you have open in FlutterPilot. MCP (Model Context Protocol) is the open standard these assistants use to connect to tools. Turn on Remote access in Settings, connect your assistant once, and then ask it to build screens, wire up actions and data, or test the app in the Preview. Its changes appear in the editor as it makes them and are saved like your own.",
+  facts: [
+    ["Open it", "Settings → MCP connections → Remote access"],
+    ["Works with", "Claude, ChatGPT, Claude Code, Codex"],
+    ["Runs on", "Desktop, web, Android, and iOS apps"],
+    ["Cost", "From 0.01 credits per call"],
+  ],
+  sections: [
+    {
+      id: "what-it-can-do",
+      heading: "What an assistant can do",
+      blocks: [
+        { p: "Once connected, the assistant works on the project open in FlutterPilot with the same editing tools the Studio uses. It can:" },
+        {
+          list: [
+            "Read the project: its screens, custom components, app and page states, collections, endpoints, and settings.",
+            "Edit a screen's widget tree: change properties, and add, move, replace, or delete widgets.",
+            "Set up actions, bindings, data loaders, and form fields that save to a collection.",
+            "Add screens, custom components, states, page parameters, collections, and REST endpoints.",
+            "Change the project and its App Settings: entry screen, sign-in, theme, languages, platforms, version, and icon.",
+            "Check its own work: read the issues the editor reports and the console, and take screenshots of a screen.",
+            "Run the app in the Preview and use it as a person would: tap, type, scroll, and go back.",
+            "On the desktop app, export the project and check the generated Flutter code with flutter analyze or a full web build.",
+          ],
+        },
+        {
+          note: "Connecting Firebase or Supabase, and managing collaborators and sharing, stay with you in the Studio. The assistant can see whether a backend is connected, but never its keys.",
+        },
+      ],
+    },
+    {
+      id: "turn-on",
+      heading: "Turn on remote access",
+      blocks: [
+        {
+          p: "Remote access connects FlutterPilot to the FlutterPilot MCP relay, which forwards your assistant's requests to the app. Any signed-in account can turn it on; it's off until you do.",
+        },
+        {
+          steps: [
+            ["Sign in", "Use your FlutterPilot account. Guest sessions don't show MCP connections."],
+            ["Open Settings", "On desktop, or in a wide browser window, select the gear icon in the top bar. On a phone or in a narrow window, open the editor's menu and choose Settings. Settings is also on the projects page."],
+            ["Turn on Remote access", "Under MCP connections, switch on Remote access. The status changes from Connecting to Connected once the app reaches the relay."],
+            ["Copy what your assistant needs", "Settings shows the server URL and your connection key, plus ready-to-copy setup for each assistant under Connect a client."],
+            ["Open your project", "The assistant always works on the project open in the app. Open a different project in FlutterPilot to switch, or ask the assistant to open one."],
+          ],
+        },
+        {
+          p: "The switch is remembered on that device, so the next time you open FlutterPilot it reconnects by itself.",
+        },
+      ],
+    },
+    {
+      id: "connect",
+      heading: "Connect your assistant",
+      blocks: [
+        { p: "The server URL is the same for everyone:" },
+        { code: "https://flutterpilot-mcp.flutterpilot.workers.dev/mcp" },
+        {
+          p: "Claude or ChatGPT: add a custom connector and paste the server URL. When the FlutterPilot sign-in page opens, paste your connection key. The connector then keeps its own sign-in, so you don't paste the key again until you replace it.",
+        },
+        {
+          p: "Claude Code: copy the command from Connect a client → Claude Code and run it once in a terminal, on any computer. It looks like this, with your key in place of the placeholder:",
+        },
+        {
+          code: 'claude mcp add --transport http flutterpilot-remote https://flutterpilot-mcp.flutterpilot.workers.dev/mcp --header "Authorization: Bearer <connection key>"',
+        },
+        {
+          p: "Codex or ChatGPT desktop: copy the configuration from Connect a client → Codex, add it to ~/.codex/config.toml, and restart the app:",
+        },
+        {
+          code: '[mcp_servers.flutterpilot_remote]\nurl = "https://flutterpilot-mcp.flutterpilot.workers.dev/mcp"\nhttp_headers = { Authorization = "Bearer <connection key>" }',
+        },
+        {
+          note: "The assistant can check whether FlutterPilot is connected at any time with the get_connection_status tool, which is free.",
+        },
+      ],
+    },
+    {
+      id: "working",
+      heading: "Work with an assistant",
+      blocks: [
+        {
+          p: "Ask for what you want in plain words. The assistant reads the project, makes the change, checks the editor's issues and console, and can open the Preview to try the result before it reports back. For example:",
+        },
+        {
+          list: [
+            "\"Add a login screen with email and password fields, and open Home after sign-in.\"",
+            "\"Show the products collection in a grid on the Shop screen, newest first.\"",
+            "\"Create an endpoint for GET /users/{id} and show the user's name on the Profile screen.\"",
+            "\"Tap through checkout in the Preview and fix anything that fails.\"",
+          ],
+        },
+        {
+          p: "Select a widget in the editor and the assistant can read your selection, so you can say \"make this bigger\" or \"why doesn't this button do anything?\".",
+        },
+        {
+          p: "With Show changes as they happen turned on (the default, in MCP connections), the editor opens each screen the assistant changes and selects the changed widget, and a toast names each change. On desktop and wide layouts, an MCP chip in the top bar shows the tool running and counts the session's changes.",
+        },
+      ],
+    },
+    {
+      id: "review-undo",
+      heading: "Review and undo changes",
+      blocks: [
+        {
+          list: [
+            "MCP activity lists every change with its details and a Show button that opens the changed screen. Open it from the MCP chip, or with View activity in Settings.",
+            "Before the first change of each session, FlutterPilot saves a Before MCP changes checkpoint to Local history. To roll the whole session back, choose Local history in MCP activity and restore that checkpoint.",
+            "Each set of tree edits the assistant applies is one undo step, and it can undo or redo its last tree change. Deleting a screen, state, parameter, or endpoint can't be undone this way; restore the checkpoint instead.",
+            "The change log is kept on the device (in the desktop and mobile apps) so an assistant can read earlier sessions. The web app keeps it for the open tab only.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "platforms",
+      heading: "Desktop, web, and mobile",
+      blocks: [
+        { p: "Remote access works the same way in every FlutterPilot app. What to keep in mind on each:" },
+        {
+          list: [
+            "macOS, Windows, and Linux: every tool is available, including export checks, which use the Flutter SDK set in Settings → Flutter SDK Path.",
+            "Web app: keep the tab open while the assistant works. Closing or reloading it disconnects until the page is open again. Export checks need the desktop app.",
+            "Android and iOS: keep FlutterPilot in the foreground. The system pauses the connection in the background, and the app reconnects as soon as it's back in front. Export checks need the desktop app.",
+          ],
+        },
+        {
+          p: "Remote access runs on one device at a time. Turning it on on a second device, such as your phone while the desktop app is connected, takes over the link. Each device has its own key, so connect your assistants again with the new device's key, and leave the switch off on devices that shouldn't serve it.",
+        },
+      ],
+    },
+    {
+      id: "offline",
+      heading: "When FlutterPilot isn't open",
+      blocks: [
+        {
+          p: "If the app is closed, the assistant can still list your projects and open one, or create a new blank project, in FlutterPilot's hosted editor: a copy of the editor that runs on FlutterPilot's servers. Its changes are saved to the project as usual, and you see them the next time you open it. Export checks still need the desktop app.",
+        },
+      ],
+    },
+    {
+      id: "credits",
+      heading: "Credits",
+      blocks: [
+        { p: "Each tool call costs a small number of credits, charged only when it succeeds:" },
+        {
+          list: [
+            "With FlutterPilot open: 0.01 to read, 0.02 for a change or a Preview action, and 0.05 for an export check.",
+            "In the hosted editor: 0.02 to read and 0.05 for other calls. Opening or creating a project there costs 0.25.",
+            "Listing your projects costs 0.01, and checking the connection is free.",
+          ],
+        },
+        {
+          p: "A long session of a few hundred calls usually costs a few credits. If your account doesn't have enough, the call doesn't run and the assistant gets a link to buy more. When FlutterPilot is connected, the purchase window also opens in the app.",
+        },
+      ],
+    },
+    {
+      id: "security",
+      heading: "Keep your key private",
+      blocks: [
+        {
+          p: "Anyone with your connection key, or with a connector signed in with it, can change the project open in FlutterPilot, open your other projects, and create projects in your account. Treat it like a password.",
+        },
+        {
+          list: [
+            "New key, under Remote access, replaces the key. Every assistant connected with the old one stops working, so connect each again with the new key.",
+            "Turning off Remote access disconnects the app, and assistants see it as offline.",
+            "When you sign out, or another account signs in, FlutterPilot refuses the connection's calls at once.",
+            "An assistant can't change a project you only have view access to.",
+            "The relay stores only a hash of your key, never the key itself.",
+          ],
+        },
+      ],
+    },
+  ],
+  related: [
+    ["/docs/#ai-generation", "AI generation", "The Studio's built-in AI: project creation, screen generation, and the AI Agent (Beta)."],
+    ["/docs/rest-api/", "Connect a REST API", "The endpoints an assistant creates, and how screens load their data."],
+    ["/docs/publish-web-app/", "Publish a web app", "Put what you and your assistant built online at a flutterpilot.com address."],
+  ],
+};
+
+const docArticles = [restApi, googleSheets, publishWebApp, androidApk, mcp];
 
 export const getDocArticle = (path) => docArticles.find((article) => article.path === path) || null;
 

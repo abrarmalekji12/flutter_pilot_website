@@ -22,6 +22,7 @@ import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
 import DevicesRoundedIcon from "@mui/icons-material/DevicesRounded";
 import AccountTreeRoundedIcon from "@mui/icons-material/AccountTreeRounded";
+import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import CustomAppBar from "../../componets/appbar";
 import { commonStyles } from "../../styles/commonStyles";
 import { studioUrl } from "../../utils/studioLinks";
@@ -96,6 +97,15 @@ const docGroups = [
           "Use app-wide or page-scoped variables, optional persistence, and explicit rebuild modes without wiring boilerplate.",
         features: ["App State", "Page State", "Persistent values", "Current / all / no rebuild"],
         code: "appState.cartCount · pageState.isLoading",
+      },
+      {
+        id: "mcp",
+        title: "MCP Connections",
+        icon: HubRoundedIcon,
+        summary:
+          "Let Claude, ChatGPT, Claude Code, or Codex read and edit the open project, then test their changes in the Preview.",
+        features: ["Remote access on every platform", "Custom connector or CLI setup", "Changes shown live in the editor", "Local history checkpoint"],
+        code: "Settings → MCP connections → Remote access",
       },
     ],
   },
@@ -200,6 +210,7 @@ const relatedGuides = [
   ["/docs/google-sheets/", "Use Google Sheets as a database", "Connect a sheet, insert bound screens, and choose how exports reach it (Beta)."],
   ["/docs/publish-web-app/", "Publish a web app", "Put your app online at a shareable flutterpilot.com address."],
   ["/docs/android-apk/", "Build an Android APK", "Build an installable APK in the cloud and share it with testers."],
+  ["/docs/mcp/", "Connect AI assistants with MCP", "Let Claude, ChatGPT, Claude Code, or Codex edit and test your project."],
   ["/ai-flutter-ui-generator/", "AI Flutter UI generator", "Example prompts and how to refine generated screens."],
   ["/flutter-ui-builder/", "Flutter UI builder", "Build screens visually with real Flutter widgets."],
   ["/flutter-app-builder/", "Flutter app builder", "Six steps from idea to an exported Flutter project."],
