@@ -181,6 +181,18 @@
       "lastmod": "2026-10-27"
     },
     {
+      "path": "/docs/mcp/",
+      "render": "react",
+      "indexable": true,
+      "title": "Edit Flutter Apps with Claude, ChatGPT & Codex over MCP | FlutterPilot",
+      "description": "Connect Claude, ChatGPT, Claude Code, or Codex to FlutterPilot over MCP: turn on remote access, add the server URL and key, and let the assistant edit and test your Flutter app.",
+      "h1": "Connect AI assistants to FlutterPilot with MCP",
+      "breadcrumb": "MCP connections",
+      "parent": "/docs/",
+      "intent": "How to connect Claude, ChatGPT, Claude Code, or Codex to FlutterPilot with MCP",
+      "lastmod": "2027-01-01"
+    },
+    {
       "path": "/about-us/",
       "render": "react",
       "indexable": true,
